@@ -21,21 +21,23 @@ public class ThornsEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		Level level = livingEntity.getCommandSenderWorld();
 		BlockPos pos = livingEntity.blockPosition();
 		if (!level.isClientSide && livingEntity.tickCount % 20 == 0 && livingEntity.getRandom().nextDouble() <= 0.4) {
 			BlockState thornState = ModRegistry.THORNS_BLOCK.get().defaultBlockState();
 			BlockState oldState = level.getBlockState(pos);
 			BlockEntity blockEntity = level.getBlockEntity(pos);
-			CompoundTag tag = blockEntity != null ? blockEntity.saveWithFullMetadata() : null;
+			CompoundTag tag = blockEntity != null ? blockEntity.saveWithFullMetadata(level.registryAccess()) : null;
 			if (thornState.canSurvive(level, pos) && oldState.canBeReplaced()) {
 				level.setBlockAndUpdate(pos, thornState);
 				ThornsBlockEntity thornsBlockEntity = new ThornsBlockEntity(pos, thornState);
 				thornsBlockEntity.storeBlock(oldState, tag);
 				level.removeBlockEntity(pos);
 				level.setBlockEntity(thornsBlockEntity);
+				return true;
 			}
 		}
+		return false;
 	}
 }

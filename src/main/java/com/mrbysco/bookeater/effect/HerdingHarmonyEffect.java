@@ -20,7 +20,7 @@ public class HerdingHarmonyEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.isCrouching() && livingEntity.tickCount % 10 == 0) {
 			final Level level = livingEntity.level();
 			List<Animal> animals = level.getNearbyEntities(Animal.class, TargetingConditions.forCombat(), livingEntity,
@@ -33,6 +33,8 @@ public class HerdingHarmonyEffect extends CustomEffect {
 					animal.getNavigation().moveTo(livingEntity, 1.0D);
 				}
 			}
+			return !animals.isEmpty();
 		}
+		return false;
 	}
 }

@@ -21,22 +21,23 @@ public class BookHelper {
 	public static FoodProperties getActualProperties(ItemStack stack, @Nullable LivingEntity entity) {
 		FoodProperties properties = stack.getFoodProperties(entity);
 		if (properties != null) {
-			FoodProperties.Builder bookBuilder = (new FoodProperties.Builder()).nutrition(1).saturationMod(0.1F).alwaysEat();
+			FoodProperties.Builder bookBuilder = (new FoodProperties.Builder()).nutrition(1)
+					.saturationModifier(0.1F).alwaysEdible();
 			List<BookData> bookDataList = BookEffectManager.dataFromBook(stack);
 			if (bookDataList != null && entity != null) {
 				for (BookData data : bookDataList) {
-					MobEffect effect;
+					Holder<MobEffect> effect;
 					if (data.useEffectTag()) {
 						TagKey<MobEffect> effectTagKey = TagKey.create(Registries.MOB_EFFECT, data.effectID());
 						Optional<HolderSet.Named<MobEffect>> optionalHolder = BuiltInRegistries.MOB_EFFECT.getTag(effectTagKey);
 						if (optionalHolder.isPresent() && optionalHolder.get().size() > 0) {
-							Holder<MobEffect> holder = optionalHolder.get().getRandomElement(entity.getRandom()).orElse(null);
-							effect = holder != null ? holder.value() : null;
+							effect = optionalHolder.get().getRandomElement(entity.getRandom()).orElse(null);
 						} else {
 							effect = null;
 						}
 					} else {
-						effect = BuiltInRegistries.MOB_EFFECT.get(data.effectID());
+						Optional<Holder.Reference<MobEffect>> effectOptional = BuiltInRegistries.MOB_EFFECT.getHolder(data.effectID());
+						effect = effectOptional.orElse(null);
 					}
 					if (effect != null) {
 						bookBuilder.effect(() -> new MobEffectInstance(effect, data.effectDuration()), 1.0F);

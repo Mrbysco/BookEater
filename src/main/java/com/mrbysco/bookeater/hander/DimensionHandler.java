@@ -11,7 +11,7 @@ public class DimensionHandler {
 
 	@SubscribeEvent
 	public void onMovementUpdate(EntityTravelToDimensionEvent event) {
-		if (event.getEntity() instanceof LivingEntity livingEntity && livingEntity.hasEffect(ModRegistry.BOUND.get())) {
+		if (event.getEntity() instanceof LivingEntity livingEntity && livingEntity.hasEffect(ModRegistry.BOUND)) {
 			if (livingEntity instanceof Player player)
 				player.sendSystemMessage(Component.translatable("bookeater.bound.message"));
 			event.setCanceled(true);

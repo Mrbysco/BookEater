@@ -1,4 +1,4 @@
-// 1.20.4	2024-02-19T20:29:13.7248682	Book Effects : bookeater
+// 1.20.6	2024-06-08T20:28:31.8496888	Book Effects : bookeater
 3125bf0b8e91b0209477b681af08edec5c5e7cc7 data/bookeater/bookeater/book_effects/aqua_affinity.json
 fe5d035eff73ab69d35bdf33ff564134c37d4bad data/bookeater/bookeater/book_effects/bane_of_arthropods.json
 564494398fbae3b777363c3bbaaeef486922c9f1 data/bookeater/bookeater/book_effects/binding_curse.json
@@ -22,7 +22,7 @@ d573fdc9b9b27822db06e68361fa8f231b7df0db data/bookeater/bookeater/book_effects/r
 d4cbb2a6f8e7edb25881e1290ee9788a03c022d3 data/bookeater/bookeater/book_effects/silk_touch.json
 310b745eed09445a8224a2e4e4d3affbbfb9b26c data/bookeater/bookeater/book_effects/smite.json
 18331c7440de853cd4dcc40fed02c15735c73c5a data/bookeater/bookeater/book_effects/soul_speed.json
-45083555d0baff1e744873382cbca68411d6a150 data/bookeater/bookeater/book_effects/sweeping_edge.json
+fd70a8f9e01116f0334bd5e19cbda92fa7b09721 data/bookeater/bookeater/book_effects/sweeping_edge.json
 d5533898f4480f23b23ae40cfb7febcef21c3663 data/bookeater/bookeater/book_effects/swift_sneak.json
 cc8d5e4beb75fa0fce0cd69698c922ae85186aba data/bookeater/bookeater/book_effects/thorns.json
 f19f3d462add0a860a2a659e6f136d9e435110f3 data/bookeater/bookeater/book_effects/unbreaking.json

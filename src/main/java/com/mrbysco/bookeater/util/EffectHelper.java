@@ -7,8 +7,8 @@ import net.minecraft.world.entity.player.Player;
 
 public class EffectHelper {
 	public static boolean cancelArmorDamage(Player player) {
-		if (player.hasEffect(ModRegistry.EXQUISITE_TOUCH.get())) {
-			MobEffectInstance effectInstance = player.getEffect(ModRegistry.EXQUISITE_TOUCH.get());
+		if (player.hasEffect(ModRegistry.EXQUISITE_TOUCH)) {
+			MobEffectInstance effectInstance = player.getEffect(ModRegistry.EXQUISITE_TOUCH);
 			int amplifier = Mth.clamp(effectInstance.getAmplifier() + 1, 1, 10);
 			return amplifier == 10 || player.getRandom().nextInt(10) <= amplifier;
 		}

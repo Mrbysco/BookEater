@@ -15,10 +15,12 @@ public class WaterWalkingEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.isInWater() && !livingEntity.isCrouching()) {
 			Vec3 delta = livingEntity.getDeltaMovement();
 			livingEntity.setDeltaMovement(delta.x, 0.4D, delta.y);
+			return true;
 		}
+		return false;
 	}
 }

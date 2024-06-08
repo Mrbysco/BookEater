@@ -15,7 +15,7 @@ public class CustomEffect extends MobEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
-
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+		return false;
 	}
 }

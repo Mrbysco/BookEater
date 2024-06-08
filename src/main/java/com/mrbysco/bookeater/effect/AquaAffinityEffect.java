@@ -14,7 +14,7 @@ import java.util.UUID;
 public class AquaAffinityEffect extends CustomEffect {
 	private final UUID digUUID = UUID.fromString("a22ea9e8-1f37-4164-915b-8952c29c65ea");
 	private final AttributeModifier digModifier = new AttributeModifier(digUUID,
-			AquaAffinityEffect.this.getDescriptionId(), (double) 5F, AttributeModifier.Operation.MULTIPLY_TOTAL);
+			AquaAffinityEffect.this.getDescriptionId(), 5F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 	private boolean inWater = false;
 	private boolean changed = false;
 
@@ -28,7 +28,7 @@ public class AquaAffinityEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		AttributeMap attributeMap = livingEntity.getAttributes();
 		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.ATTACK_SPEED);
 		if (!EnchantmentHelper.hasAquaAffinity(livingEntity)) {
@@ -56,5 +56,6 @@ public class AquaAffinityEffect extends CustomEffect {
 				attributeinstance.removeModifier(digUUID);
 			}
 		}
+		return changed;
 	}
 }

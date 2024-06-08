@@ -2,6 +2,7 @@ package com.mrbysco.bookeater.blockentity;
 
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -27,8 +28,8 @@ public class ThornsBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(CompoundTag tag) {
-		super.saveAdditional(tag);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+		super.saveAdditional(tag, provider);
 		tag.putInt("timer", timer);
 		if (storedState != null) {
 			tag.put("storedBlockState", NbtUtils.writeBlockState(storedState));
@@ -39,8 +40,8 @@ public class ThornsBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public void load(CompoundTag tag) {
-		super.load(tag);
+	public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+		super.loadAdditional(tag, provider);
 		this.timer = tag.getInt("timer");
 		if (tag.contains("storedBlockState", 10)) {
 			storedState = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("storedBlockState"));
@@ -70,7 +71,7 @@ public class ThornsBlockEntity extends BlockEntity {
 			if (level != null) {
 				level.setBlockAndUpdate(pos, storedState);
 				if (storedBlockTag != null) {
-					BlockEntity storedEntity = BlockEntity.loadStatic(pos, storedState, storedBlockTag);
+					BlockEntity storedEntity = BlockEntity.loadStatic(pos, storedState, storedBlockTag, level.registryAccess());
 					if (storedEntity != null)
 						level.setBlockEntity(storedEntity);
 				}

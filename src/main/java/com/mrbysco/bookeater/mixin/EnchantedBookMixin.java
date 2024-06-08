@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(EnchantedBookItem.class)
 public class EnchantedBookMixin {
 	@ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;<init>(Lnet/minecraft/world/item/Item$Properties;)V"))
-	private static Item.Properties cck$setCraftRemainder(Item.Properties properties) {
+	private static Item.Properties bookeater$setFood(Item.Properties properties) {
 		return properties.food(ModFoods.BOOK);
 	}
 }

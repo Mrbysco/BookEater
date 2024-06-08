@@ -10,7 +10,7 @@ public class SneakHandler {
 	@SubscribeEvent
 	public void onMovementUpdate(MovementInputUpdateEvent event) {
 		Player player = event.getEntity();
-		if (player.hasEffect(ModRegistry.SHIFTING.get())) {
+		if (player.hasEffect(ModRegistry.SHIFTING)) {
 			event.getInput().shiftKeyDown = true;
 		}
 	}

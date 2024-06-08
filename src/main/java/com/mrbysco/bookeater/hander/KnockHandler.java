@@ -2,13 +2,14 @@ package com.mrbysco.bookeater.hander;
 
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,11 +21,11 @@ public class KnockHandler {
 	public void onKnockBack(LivingKnockBackEvent event) {
 		LivingEntity livingEntity = event.getEntity();
 
-		if (livingEntity.hasEffect(ModRegistry.KNOCKING.get()) &&
+		if (livingEntity.hasEffect(ModRegistry.KNOCKING) &&
 				livingEntity.tickCount - livingEntity.getLastHurtByMobTimestamp() < 50) {
 			float strength = event.getStrength();
 			LivingEntity hurtBy = livingEntity.getLastHurtByMob();
-			if (hurtBy != null && !hurtBy.hasEffect(ModRegistry.KNOCKING.get())) {
+			if (hurtBy != null && !hurtBy.hasEffect(ModRegistry.KNOCKING)) {
 				hurtBy.knockback(strength * 0.8f, -event.getOriginalRatioX(), -event.getOriginalRatioZ());
 				event.setStrength(strength * 0.2f);
 			}
@@ -45,7 +46,7 @@ public class KnockHandler {
 			return;
 		}
 
-		if (!livingEntity.hasEffect(ModRegistry.BOUNCY.get())) {
+		if (!livingEntity.hasEffect(ModRegistry.BOUNCY)) {
 			return;
 		}
 
@@ -58,7 +59,7 @@ public class KnockHandler {
 
 		Vec3 motion = livingEntity.getDeltaMovement();
 		if (!livingEntity.isSuppressingBounce()) {
-			double gravity = livingEntity.getAttributeValue(NeoForgeMod.ENTITY_GRAVITY);
+			double gravity = livingEntity.getAttributeValue(Attributes.GRAVITY);
 			double time = Math.sqrt(livingEntity.fallDistance / gravity);
 			double velocity = gravity * time;
 			livingEntity.setDeltaMovement(motion.x / 0.975f, velocity, motion.z / 0.975f);
@@ -80,9 +81,9 @@ public class KnockHandler {
 	private final Map<UUID, Info> bouncyMap = new HashMap<>();
 
 	@SubscribeEvent
-	public void onLivingTick(LivingEvent.LivingTickEvent event) {
-		LivingEntity livingEntity = event.getEntity();
-		if (!bouncyMap.isEmpty()) {
+	public void onLivingTick(EntityTickEvent.Post event) {
+		Entity entity = event.getEntity();
+		if (entity instanceof LivingEntity livingEntity && !bouncyMap.isEmpty()) {
 			bouncyMap.entrySet().removeIf(e -> {
 				boolean flag = livingEntity.getUUID().equals(e.getKey());
 				if (flag) {

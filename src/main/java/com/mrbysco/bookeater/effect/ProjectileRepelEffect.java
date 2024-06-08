@@ -23,7 +23,7 @@ public class ProjectileRepelEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		double x = livingEntity.getX();
 		double y = livingEntity.getEyeY();
 		double z = livingEntity.getZ();
@@ -36,6 +36,7 @@ public class ProjectileRepelEffect extends CustomEffect {
 						x + range, y + range, z + range)).stream()
 				.filter(proj -> !proj.isAlive() && !proj.onGround() && proj.getOwner() != livingEntity &&
 						(proj instanceof AbstractArrow abstractArrow && abstractArrow.inGround)).toList();
+		boolean movedAny = !projectiles.isEmpty();
 		for (Projectile projectile : projectiles) {
 			double newX = (projectile.getX() < livingEntity.getX() ? 1 : 0) + (random.nextGaussian() * 0.02D);
 			double newY = (projectile.getY() < livingEntity.getY() ? 1 : 0) + (random.nextGaussian() * 0.02D);
@@ -47,6 +48,6 @@ public class ProjectileRepelEffect extends CustomEffect {
 					projectile.getY() + newY + 1,
 					projectile.getZ() + newZ));
 		}
-
+		return movedAny;
 	}
 }

@@ -2,16 +2,16 @@ package com.mrbysco.bookeater.data;
 
 import com.mrbysco.bookeater.BookEater;
 import com.mrbysco.bookeater.api.BookData;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,7 +21,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-@Mod.EventBusSubscriber(modid = BookEater.MOD_ID)
+@EventBusSubscriber(modid = BookEater.MOD_ID)
 public class BookEffectManager {
 	private static final Map<ResourceLocation, BookData> MAP = new LinkedHashMap<>();
 
@@ -34,9 +34,10 @@ public class BookEffectManager {
 		if (!(stack.getItem() instanceof EnchantedBookItem)) return null;
 
 		List<BookData> dataList = new ArrayList<>();
-		Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);
-		for (Map.Entry<Enchantment, Integer> entry : enchantments.entrySet()) {
-			ResourceLocation enchantmentID = BuiltInRegistries.ENCHANTMENT.getKey(entry.getKey());
+
+		ItemEnchantments enchantments = stack.getEnchantments();
+		for (Map.Entry<Holder<Enchantment>, Integer> entry : enchantments.entrySet()) {
+			ResourceLocation enchantmentID = entry.getKey().unwrapKey().orElseThrow().location();
 			getValues().stream().filter(bookData -> bookData.enchantmentID().equals(enchantmentID))
 					.findFirst().ifPresent(dataList::add);
 		}

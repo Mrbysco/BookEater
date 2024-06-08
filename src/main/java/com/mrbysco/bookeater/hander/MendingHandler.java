@@ -13,7 +13,7 @@ public class MendingHandler {
 		Player player = event.getEntity();
 		if (player != null && !player.getActiveEffects().isEmpty()) {
 			ExperienceOrb orb = event.getOrb();
-			if (player.hasEffect(ModRegistry.LIFE_MENDING.get())) {
+			if (player.hasEffect(ModRegistry.LIFE_MENDING)) {
 				orb.value = this.applyLifeMending(player, orb.value);
 			}
 		}

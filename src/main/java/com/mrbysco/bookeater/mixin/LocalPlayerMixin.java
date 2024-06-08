@@ -15,10 +15,10 @@ public class LocalPlayerMixin {
 					value = "INVOKE",
 					target = "Lnet/minecraft/client/player/Input;tick(ZF)V"),
 			index = 1)
-	private float bookeater_aiStep(float walkingSpeed) {
+	private float bookeater$aiStep(float walkingSpeed) {
 		LocalPlayer localPlayer = (LocalPlayer) (Object) this;
-		if (localPlayer.hasEffect(ModRegistry.SHIFTING.get())) {
-			MobEffectInstance effectInstance = localPlayer.getEffect(ModRegistry.SHIFTING.get());
+		if (localPlayer.hasEffect(ModRegistry.SHIFTING)) {
+			MobEffectInstance effectInstance = localPlayer.getEffect(ModRegistry.SHIFTING);
 			if (effectInstance != null) {
 				return Mth.clamp(walkingSpeed + ((effectInstance.getAmplifier() + 1) * 0.15F), 0.0F, 1.0F);
 			}

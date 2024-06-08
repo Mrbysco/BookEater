@@ -23,7 +23,7 @@ public class WackerHandler {
 	public void onLeftClick(PlayerInteractEvent.LeftClickBlock event) {
 		Player player = event.getEntity();
 		if (player != null && !player.getActiveEffects().isEmpty()) {
-			if (player.hasEffect(ModRegistry.WEED_WACKER.get())) {
+			if (player.hasEffect(ModRegistry.WEED_WACKER)) {
 				final Level level = event.getLevel();
 				final BlockPos pos = event.getPos();
 				BlockState state = level.getBlockState(pos);
@@ -43,7 +43,7 @@ public class WackerHandler {
 	}
 
 	private EntityHitResult traceEntity(Level level, Player player) {
-		final double reach = player.getEntityReach();
+		final double reach = player.blockInteractionRange();
 		final Vec3 eyePos = player.getEyePosition(1.0F);
 		final Vec3 viewVec = player.getViewVector(1.0F);
 		Vec3 reached = eyePos.add(viewVec.x * reach, viewVec.y * reach, viewVec.z * reach);

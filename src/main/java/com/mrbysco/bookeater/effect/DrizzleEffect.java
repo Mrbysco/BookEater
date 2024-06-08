@@ -25,7 +25,7 @@ public class DrizzleEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		AttributeMap attributeMap = livingEntity.getAttributes();
 		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
 		AttributeModifier attributeModifier = getSpeedModifier(amplifier);
@@ -53,10 +53,11 @@ public class DrizzleEffect extends CustomEffect {
 				attributeinstance.removeModifier(attributeUUID);
 			}
 		}
+		return changed;
 	}
 
 	private AttributeModifier getSpeedModifier(int amplifier) {
 		return new AttributeModifier(attributeUUID,
-				DrizzleEffect.this.getDescriptionId(), (double) 0.2F + (0.025F * amplifier), AttributeModifier.Operation.ADDITION);
+				DrizzleEffect.this.getDescriptionId(), (double) 0.2F + (0.025F * amplifier), AttributeModifier.Operation.ADD_VALUE);
 	}
 }

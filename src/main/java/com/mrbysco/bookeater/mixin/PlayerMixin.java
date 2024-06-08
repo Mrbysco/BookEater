@@ -14,7 +14,7 @@ public class PlayerMixin {
 	@Inject(method = "hurtArmor(Lnet/minecraft/world/damagesource/DamageSource;F)V",
 			at = @At(value = "HEAD"),
 			cancellable = true)
-	public void bookeater_hurtArmor(DamageSource source, float amount, CallbackInfo ci) {
+	public void bookeater$hurtArmor(DamageSource source, float amount, CallbackInfo ci) {
 		Player player = (Player) (Object) this;
 		if (EffectHelper.cancelArmorDamage(player)) {
 			ci.cancel();
@@ -24,7 +24,7 @@ public class PlayerMixin {
 	@Inject(method = "hurtHelmet(Lnet/minecraft/world/damagesource/DamageSource;F)V",
 			at = @At(value = "HEAD"),
 			cancellable = true)
-	public void bookeater_hurtHelmet(DamageSource source, float amount, CallbackInfo ci) {
+	public void bookeater$hurtHelmet(DamageSource source, float amount, CallbackInfo ci) {
 		Player player = (Player) (Object) this;
 		if (EffectHelper.cancelArmorDamage(player)) {
 			ci.cancel();

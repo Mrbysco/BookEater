@@ -10,9 +10,9 @@ import com.mrbysco.bookeater.hander.TargetHandler;
 import com.mrbysco.bookeater.hander.WackerHandler;
 import com.mrbysco.bookeater.registry.ModBookEffects;
 import com.mrbysco.bookeater.registry.ModRegistry;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
@@ -21,9 +21,7 @@ public class BookEater {
 	public static final String MOD_ID = "bookeater";
 	public static final Logger LOGGER = LogUtils.getLogger();
 
-	public BookEater(IEventBus eventBus) {
-		eventBus.addListener(ModBookEffects::onNewRegistry);
-
+	public BookEater(IEventBus eventBus, Dist dist) {
 		ModRegistry.BLOCKS.register(eventBus);
 		ModRegistry.BLOCK_ENTITY_TYPES.register(eventBus);
 		ModRegistry.ITEMS.register(eventBus);
@@ -36,7 +34,9 @@ public class BookEater {
 		NeoForge.EVENT_BUS.register(new TargetHandler());
 		NeoForge.EVENT_BUS.register(new WackerHandler());
 
-		if (FMLEnvironment.dist.isClient()) {
+		eventBus.addListener(ModBookEffects::onNewRegistry);
+
+		if (dist.isClient()) {
 			NeoForge.EVENT_BUS.register(new SneakHandler());
 		}
 	}

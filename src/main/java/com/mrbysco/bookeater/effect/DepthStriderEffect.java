@@ -24,7 +24,7 @@ public class DepthStriderEffect extends CustomEffect {
 	}
 
 	@Override
-	public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.tickCount % 20 == 0) {
 			AttributeMap attributeMap = livingEntity.getAttributes();
 			AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
@@ -32,8 +32,10 @@ public class DepthStriderEffect extends CustomEffect {
 			if (attributeinstance != null) {
 				attributeinstance.removeModifier(attributeUUID);
 				attributeinstance.addPermanentModifier(attributeModifier);
+				return true;
 			}
 		}
+		return false;
 	}
 
 	private AttributeModifier getSpeedModifier(LivingEntity livingEntity, int amplifier) {
@@ -53,6 +55,6 @@ public class DepthStriderEffect extends CustomEffect {
 		}
 
 		return new AttributeModifier(attributeUUID,
-				DepthStriderEffect.this.getDescriptionId(), (double) Mth.clamp(value, 0, 0.1D), AttributeModifier.Operation.ADDITION);
+				DepthStriderEffect.this.getDescriptionId(), Mth.clamp(value, 0, 0.1D), AttributeModifier.Operation.ADD_VALUE);
 	}
 }
