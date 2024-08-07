@@ -10,6 +10,7 @@ import com.mrbysco.bookeater.hander.TargetHandler;
 import com.mrbysco.bookeater.hander.WackerHandler;
 import com.mrbysco.bookeater.registry.ModBookEffects;
 import com.mrbysco.bookeater.registry.ModRegistry;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -39,5 +40,9 @@ public class BookEater {
 		if (dist.isClient()) {
 			NeoForge.EVENT_BUS.register(new SneakHandler());
 		}
+	}
+
+	public static ResourceLocation modLoc(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 }

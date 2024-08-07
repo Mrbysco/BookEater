@@ -1,5 +1,7 @@
 package com.mrbysco.bookeater.effect;
 
+import com.mrbysco.bookeater.BookEater;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,10 +11,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 
-import java.util.UUID;
-
 public class DepthStriderEffect extends CustomEffect {
-	private final UUID attributeUUID = UUID.fromString("d8dc7af8-1708-49fa-a439-ca03161cb4c7");
+	private final ResourceLocation attributeUUID = BookEater.modLoc("depth_strider");
 
 	public DepthStriderEffect(int color) {
 		super(MobEffectCategory.BENEFICIAL, color);
@@ -54,7 +54,6 @@ public class DepthStriderEffect extends CustomEffect {
 			value = 0.0D;
 		}
 
-		return new AttributeModifier(attributeUUID,
-				DepthStriderEffect.this.getDescriptionId(), Mth.clamp(value, 0, 0.1D), AttributeModifier.Operation.ADD_VALUE);
+		return new AttributeModifier(attributeUUID, Mth.clamp(value, 0, 0.1D), AttributeModifier.Operation.ADD_VALUE);
 	}
 }

@@ -16,7 +16,7 @@ public class DamageHandler {
 	 * Reduces damage based on resistance effects
 	 */
 	@SubscribeEvent
-	public void onDamage(LivingDamageEvent event) {
+	public void onDamage(LivingDamageEvent.Pre event) {
 		LivingEntity livingEntity = event.getEntity();
 		if (livingEntity != null && !livingEntity.getActiveEffects().isEmpty()) {
 			final DamageSource damageSource = event.getSource();
@@ -35,7 +35,7 @@ public class DamageHandler {
 				}
 
 				if (protection > 0)
-					event.setAmount(CombatRules.getDamageAfterMagicAbsorb(event.getAmount(), protection));
+					event.setNewDamage(CombatRules.getDamageAfterMagicAbsorb(event.getOriginalDamage(), protection));
 			}
 		}
 	}
@@ -44,11 +44,11 @@ public class DamageHandler {
 	 * Increases damage based on custom effects
 	 */
 	@SubscribeEvent
-	public void onAttackEntity(LivingDamageEvent event) {
+	public void onAttackEntity(LivingDamageEvent.Pre event) {
 		final DamageSource damageSource = event.getSource();
 		Entity attacking = damageSource.getDirectEntity();
 		if (attacking instanceof LivingEntity attacker && !attacker.getActiveEffects().isEmpty()) {
-			float damageAmount = event.getAmount();
+			float damageAmount = event.getOriginalDamage();
 			float newDamage = damageAmount;
 			LivingEntity target = event.getEntity();
 			if (attacker.hasEffect(ModRegistry.SMITE) && target.getType().is(EntityTypeTags.UNDEAD)) {
@@ -62,7 +62,7 @@ public class DamageHandler {
 				newDamage *= 1.0F + ((effectInstance.getAmplifier() + 1) * 0.125F);
 			}
 			if (newDamage > damageAmount)
-				event.setAmount(newDamage);
+				event.setNewDamage(newDamage);
 		}
 	}
 
@@ -70,7 +70,7 @@ public class DamageHandler {
 	 * Target the attacker
 	 */
 	@SubscribeEvent
-	public void onAttack(LivingDamageEvent event) {
+	public void onAttack(LivingDamageEvent.Pre event) {
 		final LivingEntity attacked = event.getEntity();
 		final DamageSource damageSource = event.getSource();
 		Entity attacking = damageSource.getDirectEntity();

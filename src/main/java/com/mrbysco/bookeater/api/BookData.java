@@ -18,7 +18,7 @@ import java.util.Optional;
 public record BookData(ResourceLocation enchantmentID, int enchantmentLevel, boolean useEnchantmentTag,
                        ResourceLocation effectID, int effectLevel, int effectDuration, boolean useEffectTag) {
 	public static final ResourceKey<Registry<BookData>> REGISTRY_KEY = ResourceKey.createRegistryKey(
-			new ResourceLocation(BookEater.MOD_ID, "book_effects"));
+			BookEater.modLoc("book_effects"));
 
 	public static final Codec<BookData> DIRECT_CODEC = ExtraCodecs.catchDecoderException(
 			RecordCodecBuilder.create(
@@ -52,8 +52,8 @@ public record BookData(ResourceLocation enchantmentID, int enchantmentLevel, boo
 			this.enchantmentID = enchantmentID;
 		}
 
-		public Builder(Enchantment enchantment) {
-			this.enchantmentID = BuiltInRegistries.ENCHANTMENT.getKey(enchantment);
+		public Builder(ResourceKey<Enchantment> enchantment) {
+			this.enchantmentID = enchantment.location();
 		}
 
 		public Builder setEnchantmentLevel(int enchantmentLevel) {

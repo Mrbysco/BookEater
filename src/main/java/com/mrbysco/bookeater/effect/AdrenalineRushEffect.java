@@ -1,5 +1,7 @@
 package com.mrbysco.bookeater.effect;
 
+import com.mrbysco.bookeater.BookEater;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -8,10 +10,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-import java.util.UUID;
-
 public class AdrenalineRushEffect extends CustomEffect {
-	private final UUID attributeUUID = UUID.fromString("2b524416-62bc-4e9d-88b4-0296b64423c5");
+	private final ResourceLocation attributeUUID = BookEater.modLoc("adrenaline_rush");
 
 	public AdrenalineRushEffect(int color) {
 		super(MobEffectCategory.NEUTRAL, color);
@@ -52,7 +52,6 @@ public class AdrenalineRushEffect extends CustomEffect {
 			value = 0.0D;
 		}
 
-		return new AttributeModifier(attributeUUID,
-				AdrenalineRushEffect.this.getDescriptionId(), Mth.clamp(value, 0, 0.1D), AttributeModifier.Operation.ADD_VALUE);
+		return new AttributeModifier(attributeUUID, Mth.clamp(value, 0, 0.1D), AttributeModifier.Operation.ADD_VALUE);
 	}
 }

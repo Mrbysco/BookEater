@@ -6,7 +6,6 @@
   "target": "@env(DEFAULT)",
   "mixins": [
     "EnchantedBookMixin",
-    "FoodDataMixin",
     "LivingEntityMixin",
     "PlayerMixin"
   ],

@@ -13,8 +13,8 @@ public class TargetHandler {
 		LivingEntity livingEntity = event.getEntity();
 		if (!livingEntity.getType().is(EntityTypeTags.ARTHROPOD)) return;
 
-		if (event.getNewTarget() != null && event.getNewTarget().hasEffect(ModRegistry.BANE_OF_ARTHROPODS)) {
-			event.setNewTarget(null);
+		if (event.getNewAboutToBeSetTarget() != null && event.getNewAboutToBeSetTarget().hasEffect(ModRegistry.BANE_OF_ARTHROPODS)) {
+			event.setNewAboutToBeSetTarget(null);
 		}
 	}
 }

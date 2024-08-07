@@ -62,6 +62,6 @@ public class BookDataProvider extends BookEffectProvider {
 	}
 
 	private ResourceLocation modLoc(String name) {
-		return new ResourceLocation(BookEater.MOD_ID, name);
+		return BookEater.modLoc(name);
 	}
 }

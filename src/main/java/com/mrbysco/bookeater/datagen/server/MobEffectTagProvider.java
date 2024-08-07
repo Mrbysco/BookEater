@@ -33,6 +33,6 @@ public class MobEffectTagProvider extends TagsProvider<MobEffect> {
 	}
 
 	private static ResourceLocation modLoc(String path) {
-		return new ResourceLocation(BookEater.MOD_ID, path);
+		return BookEater.modLoc(path);
 	}
 }

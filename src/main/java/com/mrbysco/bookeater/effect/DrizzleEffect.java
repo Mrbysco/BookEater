@@ -1,17 +1,17 @@
 package com.mrbysco.bookeater.effect;
 
+import com.mrbysco.bookeater.BookEater;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-
-import java.util.UUID;
 
 public class DrizzleEffect extends CustomEffect {
-	private final UUID attributeUUID = UUID.fromString("fdf3a7a4-76ad-48a0-9f52-f2941ae5e4ef");
+	private final ResourceLocation attributeUUID = BookEater.modLoc("drizzle");
+
 	private boolean isWet = false;
 	private boolean changed = false;
 
@@ -29,7 +29,7 @@ public class DrizzleEffect extends CustomEffect {
 		AttributeMap attributeMap = livingEntity.getAttributes();
 		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
 		AttributeModifier attributeModifier = getSpeedModifier(amplifier);
-		if (!EnchantmentHelper.hasAquaAffinity(livingEntity)) {
+		if (livingEntity.getAttribute(Attributes.SUBMERGED_MINING_SPEED).getValue() <= 0.2) {
 			if (livingEntity.isInWaterOrRain()) {
 				if (isWet != true) {
 					changed = true;
@@ -49,7 +49,7 @@ public class DrizzleEffect extends CustomEffect {
 				}
 			}
 		} else {
-			if (attributeinstance != null && attributeinstance.hasModifier(attributeModifier)) {
+			if (attributeinstance != null && attributeinstance.hasModifier(attributeUUID)) {
 				attributeinstance.removeModifier(attributeUUID);
 			}
 		}
@@ -57,7 +57,6 @@ public class DrizzleEffect extends CustomEffect {
 	}
 
 	private AttributeModifier getSpeedModifier(int amplifier) {
-		return new AttributeModifier(attributeUUID,
-				DrizzleEffect.this.getDescriptionId(), (double) 0.2F + (0.025F * amplifier), AttributeModifier.Operation.ADD_VALUE);
+		return new AttributeModifier(attributeUUID,(double) 0.2F + (0.025F * amplifier), AttributeModifier.Operation.ADD_VALUE);
 	}
 }
