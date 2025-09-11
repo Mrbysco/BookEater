@@ -2,6 +2,7 @@ package com.mrbysco.bookeater.effect;
 
 import com.mrbysco.bookeater.BookEater;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -27,7 +28,7 @@ public class AquaAffinityEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		AttributeMap attributeMap = livingEntity.getAttributes();
 		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.ATTACK_SPEED);
 

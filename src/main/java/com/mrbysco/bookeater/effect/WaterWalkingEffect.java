@@ -1,5 +1,6 @@
 package com.mrbysco.bookeater.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -15,7 +16,7 @@ public class WaterWalkingEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.isInWater() && !livingEntity.isCrouching()) {
 			Vec3 delta = livingEntity.getDeltaMovement();
 			livingEntity.setDeltaMovement(delta.x, 0.4D, delta.y);

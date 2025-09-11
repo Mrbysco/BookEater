@@ -6,8 +6,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,7 +31,7 @@ public class BookEffectManager {
 
 	@Nullable
 	public static List<BookData> dataFromBook(ItemStack stack) {
-		if (!(stack.getItem() instanceof EnchantedBookItem)) return null;
+		if (!(stack.is(Items.ENCHANTED_BOOK))) return null;
 
 		List<BookData> dataList = new ArrayList<>();
 

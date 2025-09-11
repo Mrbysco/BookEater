@@ -4,6 +4,7 @@ import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
@@ -44,7 +45,7 @@ public class ThornsBlockEntity extends BlockEntity {
 		super.loadAdditional(tag, provider);
 		this.timer = tag.getInt("timer");
 		if (tag.contains("storedBlockState", 10)) {
-			storedState = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("storedBlockState"));
+			storedState = NbtUtils.readBlockState(provider.lookupOrThrow(Registries.BLOCK), tag.getCompound("storedBlockState"));
 			if (storedState.isAir()) {
 				storedState = null;
 			}

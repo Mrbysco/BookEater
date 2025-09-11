@@ -1,5 +1,6 @@
 package com.mrbysco.bookeater.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
@@ -20,9 +21,8 @@ public class HerdingHarmonyEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.isCrouching() && livingEntity.tickCount % 10 == 0) {
-			final Level level = livingEntity.level();
 			List<Animal> animals = level.getNearbyEntities(Animal.class, TargetingConditions.forCombat(), livingEntity,
 					livingEntity.getBoundingBox().inflate(10D, 4D, 10D));
 			for (Animal animal : animals) {

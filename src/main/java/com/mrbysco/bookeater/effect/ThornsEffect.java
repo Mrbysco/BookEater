@@ -4,6 +4,7 @@ import com.mrbysco.bookeater.blockentity.ThornsBlockEntity;
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -21,8 +22,7 @@ public class ThornsEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
-		Level level = livingEntity.getCommandSenderWorld();
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		BlockPos pos = livingEntity.blockPosition();
 		if (!level.isClientSide && livingEntity.tickCount % 20 == 0 && livingEntity.getRandom().nextDouble() <= 0.4) {
 			BlockState thornState = ModRegistry.THORNS_BLOCK.get().defaultBlockState();

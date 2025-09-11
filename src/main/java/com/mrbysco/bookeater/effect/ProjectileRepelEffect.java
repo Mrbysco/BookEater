@@ -1,5 +1,6 @@
 package com.mrbysco.bookeater.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,14 +24,14 @@ public class ProjectileRepelEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		double x = livingEntity.getX();
 		double y = livingEntity.getEyeY();
 		double z = livingEntity.getZ();
 		RandomSource random = livingEntity.getRandom();
 
 		double range = defaultRange + (amplifier * 0.3F);
-		List<Projectile> projectiles = livingEntity.getCommandSenderWorld()
+		List<Projectile> projectiles = level
 				.getEntitiesOfClass(Projectile.class, new AABB(
 						x - range, y - range, z - range,
 						x + range, y + range, z + range)).stream()

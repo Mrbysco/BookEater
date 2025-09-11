@@ -2,6 +2,7 @@ package com.mrbysco.bookeater.effect;
 
 import com.mrbysco.bookeater.BookEater;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +24,7 @@ public class AdrenalineRushEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.tickCount % 20 == 0) {
 			AttributeMap attributeMap = livingEntity.getAttributes();
 			AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);

@@ -2,6 +2,7 @@ package com.mrbysco.bookeater.effect;
 
 import com.mrbysco.bookeater.BookEater;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +25,7 @@ public class DepthStriderEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.tickCount % 20 == 0) {
 			AttributeMap attributeMap = livingEntity.getAttributes();
 			AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
@@ -45,7 +46,7 @@ public class DepthStriderEffect extends CustomEffect {
 		double value;
 		if (playerY <= maxY) {
 			int difference = (int) (maxY - playerY);
-			if (playerY >= level.getMinBuildHeight()) {
+			if (playerY >= level.getMinY()) {
 				value = difference * (0.00075 * (amplifier + 1));
 			} else {
 				value = 0.0D;

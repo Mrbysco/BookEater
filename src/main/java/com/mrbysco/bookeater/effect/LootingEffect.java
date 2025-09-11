@@ -1,5 +1,6 @@
 package com.mrbysco.bookeater.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,9 +25,8 @@ public class LootingEffect extends CustomEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		if (livingEntity.isCrouching() && livingEntity.tickCount % 20 == 0) {
-			final Level level = livingEntity.level();
 			final RandomSource randomSource = livingEntity.getRandom();
 			List<LivingEntity> entityList = level.getNearbyEntities(LivingEntity.class, TargetingConditions.forCombat(), livingEntity,
 					livingEntity.getBoundingBox().inflate(0.5D, 0, 0.5D));
