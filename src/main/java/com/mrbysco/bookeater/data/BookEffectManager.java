@@ -50,7 +50,7 @@ public class BookEffectManager {
 		final RegistryAccess registryAccess = event.getPlayerList().getServer().registryAccess();
 
 		MAP.clear();
-		final Registry<BookData> biomePlaceRegistry = registryAccess.registryOrThrow(BookData.REGISTRY_KEY);
+		final Registry<BookData> biomePlaceRegistry = registryAccess.lookupOrThrow(BookData.REGISTRY_KEY);
 		biomePlaceRegistry.entrySet().forEach((key) -> MAP.put(key.getKey().location(), key.getValue()));
 		BookEater.LOGGER.info("Loaded Book Effects: " + MAP.size() + " effects");
 	}

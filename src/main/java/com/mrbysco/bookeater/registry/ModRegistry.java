@@ -90,14 +90,14 @@ public class ModRegistry {
 	/**
 	 * Blocks
 	 */
-	public static final DeferredBlock<ThornsBlock> THORNS_BLOCK = BLOCKS.register("thorns", () ->
-			new ThornsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).pushReaction(PushReaction.DESTROY).noCollission().noLootTable().instabreak()));
+	public static final DeferredBlock<ThornsBlock> THORNS_BLOCK = BLOCKS.registerBlock("thorns", ThornsBlock::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).pushReaction(PushReaction.DESTROY).noCollission().noLootTable().instabreak());
 
 	/**
 	 * Block Entities
 	 */
-	public static final Supplier<BlockEntityType<ThornsBlockEntity>> THORNS_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("thorns", () -> BlockEntityType.Builder.of(
-			ThornsBlockEntity::new, ModRegistry.THORNS_BLOCK.get()).build(null));
+	public static final Supplier<BlockEntityType<ThornsBlockEntity>> THORNS_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("thorns", () -> new BlockEntityType<>(
+			ThornsBlockEntity::new, ModRegistry.THORNS_BLOCK.get()));
 
 	/**
 	 * Items

@@ -36,7 +36,7 @@ public class ProjectileRepelEffect extends CustomEffect {
 						x - range, y - range, z - range,
 						x + range, y + range, z + range)).stream()
 				.filter(proj -> !proj.isAlive() && !proj.onGround() && proj.getOwner() != livingEntity &&
-						(proj instanceof AbstractArrow abstractArrow && abstractArrow.inGround)).toList();
+						(proj instanceof AbstractArrow abstractArrow && abstractArrow.isInGround())).toList();
 		boolean movedAny = !projectiles.isEmpty();
 		for (Projectile projectile : projectiles) {
 			double newX = (projectile.getX() < livingEntity.getX() ? 1 : 0) + (random.nextGaussian() * 0.02D);

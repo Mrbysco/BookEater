@@ -9,14 +9,12 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 
 public class MobEffectTagProvider extends TagsProvider<MobEffect> {
-	public MobEffectTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-		super(packOutput, Registries.MOB_EFFECT, lookupProvider, BookEater.MOD_ID, existingFileHelper);
+	public MobEffectTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(packOutput, Registries.MOB_EFFECT, lookupProvider, BookEater.MOD_ID);
 	}
 
 	public static final TagKey<MobEffect> PROJECTILE_PROTECTION = create(modLoc("projectile_protection"));
