@@ -40,17 +40,23 @@ public class ThornsBlockEntity extends BlockEntity {
 	}
 
 	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		super.preRemoveSideEffects(pos, state);
+		restoreBlock();
+	}
+
+	@Override
 	public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
 		super.loadAdditional(tag, provider);
-		this.timer = tag.getInt("timer");
-		if (tag.contains("storedBlockState", 10)) {
-			storedState = NbtUtils.readBlockState(provider.lookupOrThrow(Registries.BLOCK), tag.getCompound("storedBlockState"));
+		this.timer = tag.getIntOr("timer", 0);
+		if (tag.contains("storedBlockState")) {
+			storedState = NbtUtils.readBlockState(provider.lookupOrThrow(Registries.BLOCK), tag.getCompoundOrEmpty("storedBlockState"));
 			if (storedState.isAir()) {
 				storedState = null;
 			}
 		}
-		if (tag.contains("storedBlockTag", 10)) {
-			storedBlockTag = tag.getCompound("storedBlockTag");
+		if (tag.contains("storedBlockTag")) {
+			storedBlockTag = tag.getCompoundOrEmpty("storedBlockTag");
 		}
 	}
 

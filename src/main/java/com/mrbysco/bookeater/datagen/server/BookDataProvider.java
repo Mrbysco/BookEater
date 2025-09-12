@@ -20,7 +20,7 @@ public class BookDataProvider extends BookEffectProvider {
 
 	@Override
 	protected void start() {
-		addEffect("protection", new BookData.Builder(Enchantments.PROTECTION).effect(MobEffects.DAMAGE_RESISTANCE.value()).build());
+		addEffect("protection", new BookData.Builder(Enchantments.PROTECTION).effect(MobEffects.RESISTANCE.value()).build());
 		addEffect("fire_protection", new BookData.Builder(Enchantments.FIRE_PROTECTION).effect(MobEffects.FIRE_RESISTANCE.value()).build());
 		addEffect("feather_falling", new BookData.Builder(Enchantments.FEATHER_FALLING).effect(MobEffects.SLOW_FALLING.value()).build());
 		addEffect("blast_protection", new BookData.Builder(Enchantments.BLAST_PROTECTION).effect(ModRegistry.BLAST_RESISTANCE.getId()).build());
@@ -33,14 +33,14 @@ public class BookDataProvider extends BookEffectProvider {
 		addEffect("binding_curse", new BookData.Builder(Enchantments.BINDING_CURSE).effect(ModRegistry.BOUND.getId()).build());
 		addEffect("soul_speed", new BookData.Builder(Enchantments.SOUL_SPEED).effect(ModRegistry.ADRENALINE_RUSH.getId()).build()); //Faster the lower your health
 		addEffect("swift_sneak", new BookData.Builder(Enchantments.SWIFT_SNEAK).effect(ModRegistry.SHIFTING.getId()).build());
-		addEffect("sharpness", new BookData.Builder(Enchantments.SHARPNESS).effect(MobEffects.DAMAGE_BOOST.value()).build());
+		addEffect("sharpness", new BookData.Builder(Enchantments.SHARPNESS).effect(MobEffects.STRENGTH.value()).build());
 		addEffect("smite", new BookData.Builder(Enchantments.SMITE).effect(ModRegistry.SMITE.getId()).build());
 		addEffect("bane_of_arthropods", new BookData.Builder(Enchantments.BANE_OF_ARTHROPODS).effect(ModRegistry.BANE_OF_ARTHROPODS.getId()).build());
 		addEffect("knockback", new BookData.Builder(Enchantments.KNOCKBACK).tagEffect(modLoc("knockback")).build());
 		addEffect("fire_aspect", new BookData.Builder(Enchantments.FIRE_ASPECT).effect(ModRegistry.BLAZE_AURA.getId()).build());
 		addEffect("mob_looting", new BookData.Builder(Enchantments.LOOTING).effect(ModRegistry.LOOTER.getId()).build());
 		addEffect("sweeping_edge", new BookData.Builder(Enchantments.SWEEPING_EDGE).effect(ModRegistry.WEED_WACKER.getId()).build());
-		addEffect("efficiency", new BookData.Builder(Enchantments.EFFICIENCY).effect(MobEffects.DIG_SPEED.value()).build());
+		addEffect("efficiency", new BookData.Builder(Enchantments.EFFICIENCY).effect(MobEffects.HASTE.value()).build());
 		addEffect("silk_touch", new BookData.Builder(Enchantments.SILK_TOUCH).effect(ModRegistry.EXQUISITE_TOUCH.getId()).build());
 		addEffect("unbreaking", new BookData.Builder(Enchantments.UNBREAKING).effect(ModRegistry.STURDY_DEFENSES.getId()).build());
 //		addEffect("block_fortune", new BookData.Builder(Enchantments.BLOCK_FORTUNE));

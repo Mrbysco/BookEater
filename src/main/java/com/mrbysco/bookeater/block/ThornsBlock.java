@@ -1,11 +1,12 @@
 package com.mrbysco.bookeater.block;
 
-import com.mojang.serialization.MapCodec;
 import com.mrbysco.bookeater.blockentity.ThornsBlockEntity;
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -24,16 +25,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class ThornsBlock extends BushBlock implements EntityBlock {
-	public static final MapCodec<ThornsBlock> CODEC = simpleCodec(ThornsBlock::new);
 	private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
 	public ThornsBlock(Properties properties) {
 		super(properties);
-	}
-
-	@Override
-	protected MapCodec<? extends BushBlock> codec() {
-		return CODEC;
 	}
 
 	@Override
@@ -42,27 +37,18 @@ public class ThornsBlock extends BushBlock implements EntityBlock {
 	}
 
 	@Override
-	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-		if (entity instanceof LivingEntity livingEntity && entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
-			if (!livingEntity.hasEffect(ModRegistry.THORNS)) {
-				entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75D, 0.8F));
-				if (!level.isClientSide && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
-					double d0 = Math.abs(entity.getX() - entity.xOld);
-					double d1 = Math.abs(entity.getZ() - entity.zOld);
-					if (d0 >= (double) 0.003F || d1 >= (double) 0.003F) {
-						entity.hurt(entity.damageSources().thorns(entity), 1.0F);
-					}
+	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier) {
+		if (entity instanceof LivingEntity livingEntity && !livingEntity.hasEffect(ModRegistry.THORNS) &&
+				entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
+			entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75D, 0.8F));
+			if (!level.isClientSide && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
+				double d0 = Math.abs(entity.getX() - entity.xOld);
+				double d1 = Math.abs(entity.getZ() - entity.zOld);
+				if (d0 >= (double) 0.003F || d1 >= (double) 0.003F) {
+					entity.hurtServer((ServerLevel) level, entity.damageSources().thorns(entity), 1.0F);
 				}
 			}
 		}
-	}
-
-	@Override
-	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-		if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ThornsBlockEntity thornsBlockEntity) {
-			thornsBlockEntity.restoreBlock();
-		}
-		super.onRemove(state, level, pos, newState, isMoving);
 	}
 
 	@Override

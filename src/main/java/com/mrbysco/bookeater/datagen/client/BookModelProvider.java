@@ -5,9 +5,9 @@ import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 
 public class BookModelProvider extends ModelProvider {
@@ -38,7 +38,10 @@ public class BookModelProvider extends ModelProvider {
 	}
 
 	public void createCrossBlock(BlockModelGenerators blockModels, Block block, BlockModelGenerators.PlantType plantType, TextureMapping textureMapping) {
-		ResourceLocation resourcelocation = plantType.getCross().extend().renderType("cutout").build().create(block, textureMapping, blockModels.modelOutput);
-		blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, resourcelocation));
+		MultiVariant multivariant = BlockModelGenerators.plainVariant(
+				plantType.getCross().extend().renderType("cutout").build()
+						.create(block, textureMapping, blockModels.modelOutput));
+		blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, multivariant));
+
 	}
 }
