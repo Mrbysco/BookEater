@@ -2,16 +2,15 @@ package com.mrbysco.bookeater.blockentity;
 
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
 
 public class ThornsBlockEntity extends BlockEntity {
 	private int timer;
@@ -29,35 +28,36 @@ public class ThornsBlockEntity extends BlockEntity {
 	}
 
 	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+		super.saveAdditional(tag, provider);
+		tag.putInt("timer", timer);
+		if (storedState != null) {
+			tag.put("storedBlockState", NbtUtils.writeBlockState(storedState));
+		}
+		if (storedBlockTag != null) {
+			tag.put("storedBlockTag", storedBlockTag);
+		}
+	}
+
+	@Override
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		super.preRemoveSideEffects(pos, state);
 		restoreBlock();
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putInt("timer", timer);
-		if (storedState != null) {
-			output.store("storedBlockState", BlockState.CODEC, storedState);
-		}
-		if (storedBlockTag != null) {
-			output.store("storedBlockTag", CompoundTag.CODEC, storedBlockTag);
-		}
-	}
-
-	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		this.timer = input.getIntOr("timer", 0);
-		Optional<BlockState> storedBlockState = input.read("storedBlockState", BlockState.CODEC);
-		if (storedBlockState.isPresent()) {
-			storedState = storedBlockState.get();
+	public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+		super.loadAdditional(tag, provider);
+		this.timer = tag.getIntOr("timer", 0);
+		if (tag.contains("storedBlockState")) {
+			storedState = NbtUtils.readBlockState(provider.lookupOrThrow(Registries.BLOCK), tag.getCompoundOrEmpty("storedBlockState"));
 			if (storedState.isAir()) {
 				storedState = null;
 			}
 		}
-		storedBlockTag = input.read("storedBlockTag", CompoundTag.CODEC).orElse(new CompoundTag());
+		if (tag.contains("storedBlockTag")) {
+			storedBlockTag = tag.getCompoundOrEmpty("storedBlockTag");
+		}
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, ThornsBlockEntity thornsBE) {

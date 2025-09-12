@@ -59,7 +59,7 @@ public class WackerHandler {
 								&& entity.isPickable()
 								&& entity instanceof LivingEntity
 								&& !(entity instanceof FakePlayer)
-						), 0.0F
+						)
 		);
 	}
 
