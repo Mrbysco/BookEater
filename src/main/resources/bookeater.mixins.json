@@ -5,7 +5,6 @@
   "package": "com.mrbysco.bookeater.mixin",
   "target": "@env(DEFAULT)",
   "mixins": [
-    "EnchantedBookMixin",
     "ConsumableMixin",
     "PlayerMixin"
   ],

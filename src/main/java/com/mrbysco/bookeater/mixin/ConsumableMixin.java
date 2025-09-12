@@ -21,11 +21,7 @@ public class ConsumableMixin {
 			ordinal = 0))
 	private void bookeater$onConsume(Level level, LivingEntity entity, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
 		if (stack.is(Items.ENCHANTED_BOOK)) {
-			LivingEntity livingEntity = (LivingEntity) (Object) this;
-			Consumable bookConsumable = BookHelper.getConsumable(stack, livingEntity);
-			if (bookConsumable != null) {
-				bookConsumable.onConsumeEffects().forEach(effect -> effect.apply(level, stack, entity));
-			}
+			BookHelper.applyBookEffects(stack, entity);
 		}
 	}
 }

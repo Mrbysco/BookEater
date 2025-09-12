@@ -5,6 +5,7 @@ import com.mrbysco.bookeater.api.BookData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,7 +36,7 @@ public class BookEffectManager {
 
 		List<BookData> dataList = new ArrayList<>();
 
-		ItemEnchantments enchantments = stack.getEnchantments();
+		ItemEnchantments enchantments = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
 		for (Map.Entry<Holder<Enchantment>, Integer> entry : enchantments.entrySet()) {
 			ResourceLocation enchantmentID = entry.getKey().unwrapKey().orElseThrow().location();
 			getValues().stream().filter(bookData -> bookData.enchantmentID().equals(enchantmentID))
@@ -52,6 +53,6 @@ public class BookEffectManager {
 		MAP.clear();
 		final Registry<BookData> biomePlaceRegistry = registryAccess.lookupOrThrow(BookData.REGISTRY_KEY);
 		biomePlaceRegistry.entrySet().forEach((key) -> MAP.put(key.getKey().location(), key.getValue()));
-		BookEater.LOGGER.info("Loaded Book Effects: " + MAP.size() + " effects");
+		BookEater.LOGGER.info("Loaded Book Effects: {} effects", MAP.size());
 	}
 }
