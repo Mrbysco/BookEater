@@ -29,7 +29,6 @@ public class LootingEffect extends CustomEffect {
 			final RandomSource randomSource = livingEntity.getRandom();
 			List<LivingEntity> entityList = level.getNearbyEntities(LivingEntity.class, TargetingConditions.forCombat(), livingEntity,
 					livingEntity.getBoundingBox().inflate(0.5D, 0, 0.5D));
-			boolean appliedEffect = false;
 			for (LivingEntity target : entityList) {
 				if (target instanceof Player player && livingEntity.getLastHurtByMob() != player) {
 					continue;
@@ -41,12 +40,10 @@ public class LootingEffect extends CustomEffect {
 						ItemEntity itementity = new ItemEntity(level, target.getX(), target.getEyeY(), target.getZ(), target.getItemBySlot(slot).copy());
 						itementity.setPickUpDelay(40);
 						target.setItemSlot(slot, ItemStack.EMPTY);
-						appliedEffect = true;
 					}
 				}
 			}
-			return appliedEffect;
 		}
-		return false;
+		return true;
 	}
 }

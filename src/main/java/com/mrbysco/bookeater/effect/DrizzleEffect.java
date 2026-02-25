@@ -1,7 +1,7 @@
 package com.mrbysco.bookeater.effect;
 
 import com.mrbysco.bookeater.BookEater;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class DrizzleEffect extends CustomEffect {
-	private final ResourceLocation attributeUUID = BookEater.modLoc("drizzle");
+	private final Identifier attributeUUID = BookEater.modLoc("drizzle");
 
 	private boolean isWet = false;
 	private boolean changed = false;
@@ -55,6 +55,15 @@ public class DrizzleEffect extends CustomEffect {
 			}
 		}
 		return changed;
+	}
+
+	@Override
+	public void removeAttributeModifiers(AttributeMap attributeMap) {
+		super.removeAttributeModifiers(attributeMap);
+		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
+		if (attributeinstance != null && attributeinstance.hasModifier(attributeUUID)) {
+			attributeinstance.removeModifier(attributeUUID);
+		}
 	}
 
 	private AttributeModifier getSpeedModifier(int amplifier) {

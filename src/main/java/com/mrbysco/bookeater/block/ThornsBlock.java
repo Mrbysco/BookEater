@@ -37,11 +37,11 @@ public class ThornsBlock extends BushBlock implements EntityBlock {
 	}
 
 	@Override
-	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier) {
+	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
 		if (entity instanceof LivingEntity livingEntity && !livingEntity.hasEffect(ModRegistry.THORNS) &&
 				entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
 			entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75D, 0.8F));
-			if (!level.isClientSide && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
+			if (!level.isClientSide() && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
 				double d0 = Math.abs(entity.getX() - entity.xOld);
 				double d1 = Math.abs(entity.getZ() - entity.zOld);
 				if (d0 >= (double) 0.003F || d1 >= (double) 0.003F) {
@@ -69,7 +69,7 @@ public class ThornsBlock extends BushBlock implements EntityBlock {
 
 	@Nullable
 	protected static <T extends BlockEntity> BlockEntityTicker<T> createThornsTicker(Level level, BlockEntityType<T> blockEntityType, BlockEntityType<? extends ThornsBlockEntity> blockEntityType1) {
-		return level.isClientSide ? null : createTickerHelper(blockEntityType, blockEntityType1, ThornsBlockEntity::serverTick);
+		return level.isClientSide() ? null : createTickerHelper(blockEntityType, blockEntityType1, ThornsBlockEntity::serverTick);
 	}
 
 	protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(BlockEntityType<A> blockEntityType1, BlockEntityType<E> blockEntityType, BlockEntityTicker<? super E> entityTicker) {

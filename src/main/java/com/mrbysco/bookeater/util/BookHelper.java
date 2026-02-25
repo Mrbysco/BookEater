@@ -36,7 +36,7 @@ public class BookHelper {
 				}
 				if (effect != null) {
 					entity.addEffect(new MobEffectInstance(effect, data.effectDuration()));
-					BookEater.LOGGER.info("ADDED EFFECT: {} for {} ticks", effect.unwrapKey().orElseThrow().location(), data.effectDuration());
+					BookEater.LOGGER.info("ADDED EFFECT: {} for {} ticks", effect.unwrapKey().orElseThrow().identifier(), data.effectDuration());
 				}
 			}
 		}

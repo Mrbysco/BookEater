@@ -1,7 +1,7 @@
 package com.mrbysco.bookeater.effect;
 
 import com.mrbysco.bookeater.BookEater;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -12,7 +12,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class AdrenalineRushEffect extends CustomEffect {
-	private final ResourceLocation attributeUUID = BookEater.modLoc("adrenaline_rush");
+	private final Identifier attributeUUID = BookEater.modLoc("adrenaline_rush");
 
 	public AdrenalineRushEffect(int color) {
 		super(MobEffectCategory.NEUTRAL, color);
@@ -36,6 +36,15 @@ public class AdrenalineRushEffect extends CustomEffect {
 			}
 		}
 		return false;
+	}
+
+	@Override
+	public void removeAttributeModifiers(AttributeMap attributeMap) {
+		super.removeAttributeModifiers(attributeMap);
+		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
+		if (attributeinstance != null && attributeinstance.hasModifier(attributeUUID)) {
+			attributeinstance.removeModifier(attributeUUID);
+		}
 	}
 
 	private AttributeModifier getSpeedModifier(LivingEntity livingEntity, int amplifier) {

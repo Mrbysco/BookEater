@@ -71,8 +71,8 @@ public class KnockHandler {
 
 		event.setDistance(0.0F);
 		event.setDamageMultiplier(0);
-		if (!livingEntity.level().isClientSide) {
-			livingEntity.hasImpulse = true;
+		if (!livingEntity.level().isClientSide()) {
+			livingEntity.needsSync = true;
 			event.setCanceled(true);
 			livingEntity.setOnGround(false); // need to be on ground for server to process this event
 		}
@@ -90,7 +90,7 @@ public class KnockHandler {
 					if (livingEntity.tickCount == e.getValue().nextTick()) {
 						Vec3 jumpVec = e.getValue().vec3();
 						livingEntity.setDeltaMovement(jumpVec);
-						livingEntity.hasImpulse = true;
+						livingEntity.needsSync = true;
 						return true;
 					}
 				}

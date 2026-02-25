@@ -6,7 +6,7 @@ import com.mrbysco.bookeater.api.BookEffectProvider;
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.enchantment.Enchantments;
 
@@ -61,7 +61,7 @@ public class BookDataProvider extends BookEffectProvider {
 //		addEffect("VANISHING_CURSE", new BookData.Builder(Enchantments.VANISHING_CURSE));
 	}
 
-	private ResourceLocation modLoc(String name) {
+	private Identifier modLoc(String name) {
 		return BookEater.modLoc(name);
 	}
 }

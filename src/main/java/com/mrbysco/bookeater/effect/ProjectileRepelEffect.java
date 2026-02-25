@@ -4,8 +4,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -37,7 +37,6 @@ public class ProjectileRepelEffect extends CustomEffect {
 						x + range, y + range, z + range)).stream()
 				.filter(proj -> !proj.isAlive() && !proj.onGround() && proj.getOwner() != livingEntity &&
 						(proj instanceof AbstractArrow abstractArrow && abstractArrow.isInGround())).toList();
-		boolean movedAny = !projectiles.isEmpty();
 		for (Projectile projectile : projectiles) {
 			double newX = (projectile.getX() < livingEntity.getX() ? 1 : 0) + (random.nextGaussian() * 0.02D);
 			double newY = (projectile.getY() < livingEntity.getY() ? 1 : 0) + (random.nextGaussian() * 0.02D);
@@ -49,6 +48,6 @@ public class ProjectileRepelEffect extends CustomEffect {
 					projectile.getY() + newY + 1,
 					projectile.getZ() + newZ));
 		}
-		return movedAny;
+		return true;
 	}
 }

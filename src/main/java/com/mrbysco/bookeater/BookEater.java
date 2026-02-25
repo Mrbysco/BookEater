@@ -12,7 +12,7 @@ import com.mrbysco.bookeater.registry.ModBookEffects;
 import com.mrbysco.bookeater.registry.ModFoods;
 import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.neoforged.api.distmarker.Dist;
@@ -54,7 +54,7 @@ public class BookEater {
 				.set(DataComponents.CONSUMABLE, Consumable.builder().build()));
 	}
 
-	public static ResourceLocation modLoc(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	public static Identifier modLoc(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }

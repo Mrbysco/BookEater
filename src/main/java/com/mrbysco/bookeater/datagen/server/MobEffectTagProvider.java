@@ -7,8 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
-import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 
@@ -29,11 +28,11 @@ public class MobEffectTagProvider extends IntrinsicHolderTagsProvider<MobEffect>
 		this.tag(KNOCKBACK).add(ModRegistry.KNOCKING.get(), ModRegistry.BOUNCY.get());
 	}
 
-	private static TagKey<MobEffect> create(ResourceLocation id) {
+	private static TagKey<MobEffect> create(Identifier id) {
 		return TagKey.create(Registries.MOB_EFFECT, id);
 	}
 
-	private static ResourceLocation modLoc(String path) {
+	private static Identifier modLoc(String path) {
 		return BookEater.modLoc(path);
 	}
 }

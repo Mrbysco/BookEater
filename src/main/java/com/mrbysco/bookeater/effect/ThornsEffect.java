@@ -23,7 +23,7 @@ public class ThornsEffect extends CustomEffect {
 	@Override
 	public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
 		BlockPos pos = livingEntity.blockPosition();
-		if (!level.isClientSide && livingEntity.tickCount % 20 == 0 && livingEntity.getRandom().nextDouble() <= 0.4) {
+		if (!level.isClientSide() && livingEntity.tickCount % 20 == 0 && livingEntity.getRandom().nextDouble() <= 0.4) {
 			BlockState thornState = ModRegistry.THORNS_BLOCK.get().defaultBlockState();
 			BlockState oldState = level.getBlockState(pos);
 			BlockEntity blockEntity = level.getBlockEntity(pos);

@@ -6,7 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -24,7 +24,7 @@ import java.util.Map;
 
 @EventBusSubscriber(modid = BookEater.MOD_ID)
 public class BookEffectManager {
-	private static final Map<ResourceLocation, BookData> MAP = new LinkedHashMap<>();
+	private static final Map<Identifier, BookData> MAP = new LinkedHashMap<>();
 
 	private static Collection<BookData> getValues() {
 		return MAP.values();
@@ -38,7 +38,7 @@ public class BookEffectManager {
 
 		ItemEnchantments enchantments = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
 		for (Map.Entry<Holder<Enchantment>, Integer> entry : enchantments.entrySet()) {
-			ResourceLocation enchantmentID = entry.getKey().unwrapKey().orElseThrow().location();
+			Identifier enchantmentID = entry.getKey().unwrapKey().orElseThrow().identifier();
 			getValues().stream().filter(bookData -> bookData.enchantmentID().equals(enchantmentID))
 					.findFirst().ifPresent(dataList::add);
 		}
@@ -52,7 +52,7 @@ public class BookEffectManager {
 
 		MAP.clear();
 		final Registry<BookData> biomePlaceRegistry = registryAccess.lookupOrThrow(BookData.REGISTRY_KEY);
-		biomePlaceRegistry.entrySet().forEach((key) -> MAP.put(key.getKey().location(), key.getValue()));
+		biomePlaceRegistry.entrySet().forEach((key) -> MAP.put(key.getKey().identifier(), key.getValue()));
 		BookEater.LOGGER.info("Loaded Book Effects: {} effects", MAP.size());
 	}
 }

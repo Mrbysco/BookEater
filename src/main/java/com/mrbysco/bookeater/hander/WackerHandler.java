@@ -33,7 +33,7 @@ public class WackerHandler {
 
 				EntityHitResult hitResult = traceEntity(level, player);
 				if (hitResult != null) {
-					if (!event.getLevel().isClientSide) {
+					if (!event.getLevel().isClientSide()) {
 						player.attack(hitResult.getEntity());
 						player.resetAttackStrengthTicker();
 					}
