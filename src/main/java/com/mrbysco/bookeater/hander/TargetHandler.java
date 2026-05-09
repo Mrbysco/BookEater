@@ -11,7 +11,7 @@ public class TargetHandler {
 	@SubscribeEvent
 	public void onKnockBack(LivingChangeTargetEvent event) {
 		LivingEntity livingEntity = event.getEntity();
-		if (!livingEntity.getType().is(EntityTypeTags.ARTHROPOD)) return;
+		if (!livingEntity.is(EntityTypeTags.ARTHROPOD)) return;
 
 		if (event.getNewAboutToBeSetTarget() != null && event.getNewAboutToBeSetTarget().hasEffect(ModRegistry.BANE_OF_ARTHROPODS)) {
 			event.setNewAboutToBeSetTarget(null);

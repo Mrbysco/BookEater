@@ -3,13 +3,13 @@ package com.mrbysco.bookeater.effect;
 import com.mrbysco.bookeater.BookEater;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.neoforged.neoforge.common.NeoForgeMod;
 
 public class AquaAffinityEffect extends CustomEffect {
 	private final Identifier digUUID = BookEater.modLoc("aqua_affinity");
@@ -33,7 +33,7 @@ public class AquaAffinityEffect extends CustomEffect {
 		AttributeInstance attributeinstance = attributeMap.getInstance(Attributes.ATTACK_SPEED);
 
 		if (livingEntity.getAttribute(Attributes.SUBMERGED_MINING_SPEED).getValue() <= 0.2) {
-			if (livingEntity.isEyeInFluidType(NeoForgeMod.WATER_TYPE.value())) {
+			if (livingEntity.isEyeInFluid(FluidTags.WATER)) {
 				if (inWater != true) {
 					changed = true;
 					inWater = true;

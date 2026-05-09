@@ -51,7 +51,7 @@ public class DamageHandler {
 			float damageAmount = event.getOriginalDamage();
 			float newDamage = damageAmount;
 			LivingEntity target = event.getEntity();
-			if (attacker.hasEffect(ModRegistry.SMITE) && target.getType().is(EntityTypeTags.UNDEAD)) {
+			if (attacker.hasEffect(ModRegistry.SMITE) && target.is(EntityTypeTags.UNDEAD)) {
 				MobEffectInstance effectInstance = attacker.getEffect(ModRegistry.SMITE);
 				if (effectInstance != null) {
 					newDamage *= 1.0F + ((effectInstance.getAmplifier() + 1) * 0.125F);

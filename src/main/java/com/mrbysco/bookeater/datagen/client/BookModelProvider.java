@@ -39,8 +39,7 @@ public class BookModelProvider extends ModelProvider {
 
 	public void createCrossBlock(BlockModelGenerators blockModels, Block block, BlockModelGenerators.PlantType plantType, TextureMapping textureMapping) {
 		MultiVariant multivariant = BlockModelGenerators.plainVariant(
-				plantType.getCross().extend().renderType("cutout").build()
-						.create(block, textureMapping, blockModels.modelOutput));
+				plantType.getCross().create(block, textureMapping, blockModels.modelOutput));
 		blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, multivariant));
 
 	}

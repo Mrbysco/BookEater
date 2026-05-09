@@ -49,7 +49,7 @@ public class BookEater {
 	}
 
 	private void modifyComponents(ModifyDefaultComponentsEvent event) {
-		event.modify(Items.ENCHANTED_BOOK, component -> component
+		event.modify(Items.ENCHANTED_BOOK, (component, provider, item) -> component
 				.set(DataComponents.FOOD, ModFoods.BOOK)
 				.set(DataComponents.CONSUMABLE, Consumable.builder().build()));
 	}
