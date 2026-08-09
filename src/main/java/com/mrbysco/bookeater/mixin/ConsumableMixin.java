@@ -19,9 +19,9 @@ public class ConsumableMixin {
 			target = "Ljava/util/List;forEach(Ljava/util/function/Consumer;)V",
 			shift = At.Shift.AFTER,
 			ordinal = 0))
-	private void bookeater$onConsume(Level level, LivingEntity livingEntity, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+	private void bookeater$onConsume(Level level, LivingEntity user, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
 		if (stack.is(Items.ENCHANTED_BOOK)) {
-			BookHelper.applyBookEffects(stack, livingEntity);
+			BookHelper.applyBookEffects(stack, user);
 		}
 	}
 }

@@ -9,14 +9,16 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
+@EventBusSubscriber
 public class DamageHandler {
 	/**
 	 * Reduces damage based on resistance effects
 	 */
 	@SubscribeEvent
-	public void onDamage(LivingDamageEvent.Pre event) {
+	public static void onDamage(LivingDamageEvent.Pre event) {
 		LivingEntity livingEntity = event.getEntity();
 		if (livingEntity != null && !livingEntity.getActiveEffects().isEmpty()) {
 			final DamageSource damageSource = event.getSource();
@@ -44,7 +46,7 @@ public class DamageHandler {
 	 * Increases damage based on custom effects
 	 */
 	@SubscribeEvent
-	public void onAttackEntity(LivingDamageEvent.Pre event) {
+	public static void onAttackEntity(LivingDamageEvent.Pre event) {
 		final DamageSource damageSource = event.getSource();
 		Entity attacking = damageSource.getDirectEntity();
 		if (attacking instanceof LivingEntity attacker && !attacker.getActiveEffects().isEmpty()) {
@@ -70,7 +72,7 @@ public class DamageHandler {
 	 * Target the attacker
 	 */
 	@SubscribeEvent
-	public void onAttack(LivingDamageEvent.Pre event) {
+	public static void onAttack(LivingDamageEvent.Pre event) {
 		final LivingEntity attacked = event.getEntity();
 		final DamageSource damageSource = event.getSource();
 		Entity attacking = damageSource.getDirectEntity();

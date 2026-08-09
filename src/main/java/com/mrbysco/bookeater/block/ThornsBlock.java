@@ -5,7 +5,7 @@ import com.mrbysco.bookeater.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
@@ -39,7 +39,7 @@ public class ThornsBlock extends BushBlock implements EntityBlock {
 	@Override
 	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
 		if (entity instanceof LivingEntity livingEntity && !livingEntity.hasEffect(ModRegistry.THORNS) &&
-				entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
+				entity.getType() != EntityTypes.FOX && entity.getType() != EntityTypes.BEE) {
 			entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75D, 0.8F));
 			if (!level.isClientSide() && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
 				double d0 = Math.abs(entity.getX() - entity.xOld);

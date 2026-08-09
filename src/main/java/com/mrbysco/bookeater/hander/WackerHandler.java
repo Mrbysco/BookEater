@@ -14,13 +14,15 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+@EventBusSubscriber
 public class WackerHandler {
 
 	@SubscribeEvent
-	public void onLeftClick(PlayerInteractEvent.LeftClickBlock event) {
+	public static void onLeftClick(PlayerInteractEvent.LeftClickBlock event) {
 		Player player = event.getEntity();
 		if (player != null && !player.getActiveEffects().isEmpty()) {
 			if (player.hasEffect(ModRegistry.WEED_WACKER)) {
@@ -42,7 +44,7 @@ public class WackerHandler {
 		}
 	}
 
-	private EntityHitResult traceEntity(Level level, Player player) {
+	private static EntityHitResult traceEntity(Level level, Player player) {
 		final double reach = player.blockInteractionRange();
 		final Vec3 eyePos = player.getEyePosition(1.0F);
 		final Vec3 viewVec = player.getViewVector(1.0F);
