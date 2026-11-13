@@ -1,5 +1,5 @@
-// 26.2	2026-08-09T16:36:12.3503504	Model Definitions - bookeater
+// 26.3	2026-11-14T00:36:49.1265167	bookeater-global/Model Definitions - bookeater
 ac63551a8e808812cab5770c269a063f4cca4bef assets/bookeater/blockstates/thorns.json
 72eb943f01ba2a36c724fa1e5184813e3f37cd6a assets/bookeater/items/thorns.json
 813d0622e7f11e47c920969ba52623748ac0bc73 assets/bookeater/models/block/thorns.json
-808cceca6672d5b402115304119128c579c78fd7 assets/bookeater/models/item/thorns.json
+d9053dba1e24f1f63958a4347b37f64f22ce7b0f assets/bookeater/models/item/thorns.json

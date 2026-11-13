@@ -22,8 +22,8 @@ public class MobEffectTagProvider extends TagsProvider<MobEffect> {
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		this.tag(PROJECTILE_PROTECTION).add(ModRegistry.PROJECTILE_REPELLENT.getKey(), ModRegistry.PROJECTILE_RESISTANCE.getKey());
-		this.tag(KNOCKBACK).add(ModRegistry.KNOCKING.getKey(), ModRegistry.BOUNCY.getKey());
+		this.tag(PROJECTILE_PROTECTION).add(ModRegistry.PROJECTILE_REPELLENT.key(), ModRegistry.PROJECTILE_RESISTANCE.key());
+		this.tag(KNOCKBACK).add(ModRegistry.KNOCKING.key(), ModRegistry.BOUNCY.key());
 	}
 
 	private static TagKey<MobEffect> create(Identifier id) {

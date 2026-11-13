@@ -65,7 +65,7 @@ public class KnockHandler {
 			double time = Math.sqrt(livingEntity.fallDistance / gravity);
 			double velocity = gravity * time;
 			livingEntity.setDeltaMovement(motion.x / 0.975f, velocity, motion.z / 0.975f);
-			livingEntity.hurtMarked = true;
+			livingEntity.syncVelocity = true;
 			bouncyMap.put(livingEntity.getUUID(), new Info(livingEntity.getDeltaMovement(), livingEntity.tickCount + 1));
 		}
 

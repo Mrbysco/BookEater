@@ -28,7 +28,7 @@ public class BookModelProvider extends ModelProvider {
 	 * @param plantType   the plant type to use for texture mapping
 	 */
 	public void createCrossBlockWithDefaultItem(BlockModelGenerators blockModels, Block block, BlockModelGenerators.PlantType plantType) {
-		blockModels.registerSimpleItemModel(block.asItem(), plantType.createItemModel(blockModels, block));
+		blockModels.registerSimpleItemModel(block.asItem(), plantType.createItemModelUsingItemTexture(blockModels, block));
 		this.createCrossBlock(blockModels, block, plantType);
 	}
 

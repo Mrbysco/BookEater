@@ -17,13 +17,13 @@ Book Eater
 [[dependencies.bookeater]]
 modId="minecraft"
 type="required"
-versionRange="[26.2,)"
+versionRange="[26.3,)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.bookeater]]
 modId="neoforge"
 type="required"
-versionRange="[26.2.0.1-beta,)"
+versionRange="[26.3.0.1-beta,)"
 ordering="NONE"
 side="BOTH"
 [[mixins]]

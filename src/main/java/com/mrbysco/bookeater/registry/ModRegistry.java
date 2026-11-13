@@ -91,7 +91,7 @@ public class ModRegistry {
 	 * Blocks
 	 */
 	public static final DeferredBlock<ThornsBlock> THORNS_BLOCK = BLOCKS.registerBlock("thorns", ThornsBlock::new,
-			() -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).pushReaction(PushReaction.DESTROY).noCollision().noLootTable().instabreak());
+			() -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).pushReaction(PushReaction.POPPED).noCollision().noLootTable().instabreak());
 
 	/**
 	 * Block Entities
